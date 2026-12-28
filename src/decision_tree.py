@@ -4,6 +4,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from preprocess import prepare_data
 
 import numpy as np
+from visualize import plot_actual_vs_predicted
 
 def train_decision_tree():
 
@@ -18,6 +19,13 @@ def train_decision_tree():
     model.fit(X_train, y_train)
 
     y_pred = model.predict(X_test)
+
+  #step : plot the actual vs predicated graph
+    plot_actual_vs_predicted(
+    y_test,
+    y_pred,
+    "Decision Tree"
+    )
 
     mae = mean_absolute_error(y_test, y_pred)
     mse = mean_squared_error(y_test, y_pred)
