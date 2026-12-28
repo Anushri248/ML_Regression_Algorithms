@@ -2,6 +2,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error,mean_squared_error,r2_score
 from preprocess import prepare_data
 import numpy as np
+from visualize import plot_actual_vs_predicted
 
 def train_linear_regression():
 
@@ -14,8 +15,16 @@ def train_linear_regression():
     #step 3. Train the model    ---Learns patterns from training data.
     model.fit(X_train,y_train)
 
+    
     #step 4 predict bike rental demand
     y_pred= model.predict(X_test)
+
+    #step : plot the actual vs predicated graph
+    plot_actual_vs_predicted(
+    y_test,
+    y_pred,
+    "Linear Regression"
+    )
 
      # Step 5: Evaluate the model
     mae = mean_absolute_error(y_test, y_pred)
